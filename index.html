@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Me Connaître · Mes Passions</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* --- RESET & BASE --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #fcf6f0;
+      color: #2e2b2a;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #fffcf9;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 8px 20px rgba(0, 0, 0, 0.05);
+      padding: 2.5rem 2rem;
+      transition: all 0.2s ease;
+    }
+
+    /* --- HEADER --- */
+    .header {
+      text-align: center;
+      border-bottom: 2px dashed #e6d5c0;
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .header h1 {
+      font-size: 3.2rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: #3f2e23;
+    }
+
+    .header h1 i {
+      color: #c77d4a;
+      margin: 0 0.5rem;
+    }
+
+    .sous-titre {
+      font-size: 1.1rem;
+      color: #7a6556;
+      background: #efe5db;
+      display: inline-block;
+      padding: 0.3rem 1.8rem;
+      border-radius: 40px;
+      margin-top: 0.5rem;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- NAVIGATION PAR PAGES (onglets) --- */
+    .nav-pages {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.2rem;
+      margin: 1.8rem 0 2.5rem;
+      border-bottom: 2px solid #efe5db;
+      padding-bottom: 0.8rem;
+    }
+
+    .nav-pages .btn-page {
+      background: transparent;
+      border: none;
+      padding: 0.6rem 1.8rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #6b5a4b;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: inherit;
+      border: 1px solid transparent;
+    }
+
+    .nav-pages .btn-page i {
+      color: #b47b56;
+      font-size: 1.2rem;
+    }
+
+    .nav-pages .btn-page:hover {
+      background: #f5ede5;
+      border-color: #e1cdbb;
+      transform: translateY(-2px);
+    }
+
+    .nav-pages .btn-page.active {
+      background: #efe5db;
+      border-color: #c7ad96;
+      color: #3f2e23;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+
+    /* --- PAGES (contenu) --- */
+    .page-content {
+      display: block;
+      animation: fadePage 0.35s ease;
+    }
+
+    .page-content.hidden {
+      display: none;
+    }
+
+    @keyframes fadePage {
+      0% { opacity: 0.4; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- PROFIL (affiché sur toutes les pages) --- */
+    .profil {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+      margin: 1.5rem 0 2.5rem;
+      background: #f8f1ea;
+      padding: 1.8rem 2rem;
+      border-radius: 40px 20px 40px 20px;
+    }
+
+    .avatar {
+      flex: 0 0 100px;
+      text-align: center;
+    }
+
+    .avatar i {
+      font-size: 5.5rem;
+      color: #b47b56;
+      background: #fff6ed;
+      padding: 0.8rem;
+      border-radius: 60px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.04);
+    }
+
+    .bio {
+      flex: 1;
+    }
+
+    .bio h2 {
+      font-weight: 400;
+      font-size: 1.8rem;
+      color: #402f23;
+      margin-bottom: 0.25rem;
+    }
+
+    .bio .accroche {
+      font-style: italic;
+      color: #7a604b;
+      font-size: 1.1rem;
+      border-left: 4px solid #c77d4a;
+      padding-left: 1rem;
+      margin: 0.5rem 0 0.2rem 0;
+    }
+
+    .bio p {
+      margin-top: 0.8rem;
+      color: #4d3e33;
+    }
+
+    /* --- STYLES SPÉCIFIQUES POUR CHAQUE PAGE --- */
+    .page-section {
+      margin: 1.2rem 0 2rem;
+    }
+
+    .page-section h3 {
+      font-weight: 400;
+      font-size: 1.8rem;
+      color: #3f2e23;
+      border-bottom: 2px solid #e1cdbb;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .page-section h3 i {
+      color: #b47b56;
+    }
+
+    .grille-passions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .carte-passion {
+      background: #fefcfa;
+      border-radius: 28px;
+      padding: 1.8rem 1.2rem 1.5rem;
+      box-shadow: 0 8px 18px rgba(100, 70, 50, 0.06);
+      border: 1px solid #f0e5db;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .carte-passion:hover {
+      transform: translateY(-4px);
+      border-color: #dbbca5;
+      box-shadow: 0 12px 24px rgba(150, 100, 70, 0.08);
+    }
+
+    .carte-passion i {
+      font-size: 2.5rem;
+      color: #b47b56;
+      background: #f4e8de;
+      padding: 0.6rem;
+      border-radius: 50px;
+      width: 4rem;
+      height: 4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .carte-passion h4 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #3f2e23;
+      margin-bottom: 0.3rem;
+    }
+
+    .carte-passion p {
+      font-size: 0.9rem;
+      color: #5e4d3d;
+    }
+
+    /* liste pour études / informatique */
+    .list-soft {
+      background: #f8f1ea;
+      padding: 1.2rem 2rem;
+      border-radius: 40px;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 2rem;
+      margin-top: 0.8rem;
+    }
+
+    .list-soft li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+      color: #3f2e23;
+    }
+
+    .list-soft li i {
+      color: #b47b56;
+      width: 1.5rem;
+    }
+
+    .badge-sport {
+      background: #fffcf9;
+      border-radius: 60px;
+      padding: 0.3rem 1.2rem;
+      border: 1px solid #e1cdbb;
+      display: inline-block;
+      margin: 0.3rem 0.4rem 0.3rem 0;
+      font-size: 0.9rem;
+    }
+
+    /* --- SLIDER (diaporama) --- */
+    .slider-container {
+      margin: 2rem 0 1.5rem;
+      border-radius: 40px 20px 40px 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(100, 70, 50, 0.10);
+      background: #f4ece4;
+      position: relative;
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.7s ease-in-out;
+      will-change: transform;
+    }
+
+    .slide {
+      min-width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #d9cbbc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #4d3e33;
+      font-weight: 300;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #d9cbbc;
+    }
+
+    .slide .fallback-icon {
+      position: absolute;
+      font-size: 5rem;
+      color: #b47b56;
+      opacity: 0.6;
+      background: rgba(255, 248, 240, 0.5);
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .slider-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0 0.2rem;
+      background: #fffcf9;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 30px;
+      background: #d6c4b6;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      padding: 0;
+    }
+
+    .dot.active {
+      background: #b47b56;
+      transform: scale(1.2);
+      width: 28px;
+    }
+
+    /* --- INTERACTION (boutons) --- */
+    .interaction {
+      margin-top: 2.5rem;
+      background: #f5ede5;
+      border-radius: 50px;
+      padding: 1.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+
+    .interaction p {
+      font-size: 1.1rem;
+      color: #372b21;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .interaction p i {
+      color: #b47b56;
+      font-size: 1.8rem;
+    }
+
+    .btn {
+      background: #fffcf9;
+      border: 1px solid #d6bca8;
+      color: #3f2e23;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: #fff2e7;
+      border-color: #b47b56;
+      box-shadow: 0 6px 12px rgba(150, 100, 60, 0.08);
+      transform: scale(1.02);
+    }
+
+    .btn i {
+      color: #b47b56;
+    }
+
+    #message-reponse {
+      background: #fffcf9;
+      padding: 0.4rem 1.4rem;
+      border-radius: 60px;
+      font-size: 0.95rem;
+      border: 1px solid #ebdacd;
+      color: #3f2e23;
+      min-height: 2.8rem;
+      display: flex;
+      align-items: center;
+    }
+
+    /* --- FOOTER --- */
+    .footer {
+      margin-top: 3.5rem;
+      padding-top: 1.8rem;
+      border-top: 1px solid #e1cdbb;
+      text-align: center;
+      color: #7a6556;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.8rem;
+    }
+
+    .footer i {
+      color: #b47b56;
+      margin: 0 4px;
+    }
+
+    .footer span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 1.5rem 1rem; }
+      .header h1 { font-size: 2.4rem; }
+      .profil { flex-direction: column; text-align: center; }
+      .bio .accroche { border-left: none; padding-left: 0; }
+      .interaction { flex-direction: column; align-items: stretch; }
+      #message-reponse { justify-content: center; }
+      .btn { justify-content: center; }
+      .slider-container { border-radius: 24px; }
+      .nav-pages .btn-page { padding: 0.4rem 1.2rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1><i class="fas fa-utensils"></i> Me Connaître <i class="fas fa-utensils"></i></h1>
+    <div class="sous-titre"><i class="fas fa-chef-hat"></i> cuisine · sport · systèmes</div>
+  </header>
+
+  <!-- NAVIGATION PAR PAGES (boutons qui ouvrent des pages) -->
+  <nav class="nav-pages" id="navPages">
+    <button class="btn-page active" data-page="cuisine"><i class="fas fa-utensil-spoon"></i> Cuisine</button>
+    <button class="btn-page" data-page="sport"><i class="fas fa-running"></i> Sport</button>
+    <button class="btn-page" data-page="etudes"><i class="fas fa-laptop-code"></i> Études / Systèmes</button>
+  </nav>
+
+  <!-- SLIDER (diaporama 5s) -->
+  <div class="slider-container">
+    <div class="slider" id="slider">
+      <div class="slide"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&h=450&fit=crop&crop=center&auto=format" alt="Cuisine" loading="lazy"><div class="fallback-icon"><i class="fas fa-utensils"></i></div></div>
+      <div class="slide"><img src="https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=800&h=450&fit=crop&crop=center&auto=format" alt="Légumes" loading="lazy"><div class="fallback-icon"><i class="fas fa-carrot"></i></div></div>
+      <div class="slide"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&h=450&fit=crop&crop=center&auto=format" alt="Plat" loading="lazy"><div class="fallback-icon"><i class="fas fa-utensil-spoon"></i></div></div>
+      <div class="slide"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&h=450&fit=crop&crop=center&auto=format" alt="Assiette" loading="lazy"><div class="fallback-icon"><i class="fas fa-plate-wheat"></i></div></div>
+    </div>
+  </div>
+  <div class="slider-dots" id="sliderDots"></div>
+
+  <!-- PROFIL (commun) -->
+  <section class="profil">
+    <div class="avatar"><i class="fas fa-user-chef"></i></div>
+    <div class="bio">
+      <h2>Alexandre Delacroix</h2>
+      <div class="accroche">« Passions : cuisine, sport et systèmes informatiques »</div>
+      <p><i class="fas fa-fire" style="color:#b47b56; margin-right:6px;"></i> Étudiant en systèmes informatiques, je nourris aussi une passion pour la gastronomie et le sport. Chaque discipline m'apporte équilibre et créativité.</p>
+    </div>
+  </section>
+
+  <!-- CONTENU DES PAGES (affichage dynamique) -->
+  <!-- PAGE CUISINE -->
+  <div id="page-cuisine" class="page-content">
+    <section class="page-section">
+      <h3><i class="fas fa-heart" style="color:#c77d4a;"></i> Univers culinaires</h3>
+      <div class="grille-passions">
+        <div class="carte-passion"><i class="fas fa-pizza-slice"></i><h4>Pâtes & risottos</h4><p>Risotto aux cèpes, tagliatelles truffées.</p></div>
+        <div class="carte-passion"><i class="fas fa-fish"></i><h4>Poissons</h4><p>Bar en croûte de sel, tartare de saumon.</p></div>
+        <div class="carte-passion"><i class="fas fa-leaf"></i><h4>Végétal</h4><p>Curry de légumes, houmous maison.</p></div>
+        <div class="carte-passion"><i class="fas fa-cake"></i><h4>Pâtisserie</h4><p>Fondant chocolat, tarte citron.</p></div>
+      </div>
+      <div style="margin-top:1.2rem; background:#efe5db; border-radius:60px; padding:0.8rem 1.8rem; display:inline-block;">
+        <i class="fas fa-star" style="color:#b47b56;"></i> Recette signature : risotto aux champignons
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE SPORT -->
+  <div id="page-sport" class="page-content hidden">
+    <section class="page-section">
+      <h3><i class="fas fa-bicycle"></i> Sports & mouvements</h3>
+      <div class="grille-passions">
+        <div class="carte-passion"><i class="fas fa-running"></i><h4>Course à pied</h4><p>10 km matinaux, semi-marathons.</p></div>
+        <div class="carte-passion"><i class="fas fa-dumbbell"></i><h4>Musculation</h4><p>Renforcement, calisthénie.</p></div>
+        <div class="carte-passion"><i class="fas fa-bicycle"></i><h4>Cyclisme</h4><p>Sorties routes & VTT.</p></div>
+        <div class="carte-passion"><i class="fas fa-swimmer"></i><h4>Natation</h4><p>Endurance et récupération.</p></div>
+      </div>
+      <div style="margin-top:1.2rem;">
+        <span class="badge-sport"><i class="fas fa-medal"></i> 3 semi-marathons</span>
+        <span class="badge-sport"><i class="fas fa-clock"></i> 5h de sport / semaine</span>
+        <span class="badge-sport"><i class="fas fa-heart" style="color:#c77d4a;"></i> Équilibre corps-esprit</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE ÉTUDES / SYSTÈMES INFORMATIQUES -->
+  <div id="page-etudes" class="page-content hidden">
+    <section class="page-section">
+      <h3><i class="fas fa-laptop-code"></i> Systèmes informatiques</h3>
+      <div class="grille-passions">
+        <div class="carte-passion"><i class="fas fa-server"></i><h4>Administration systèmes</h4><p>Linux, Windows Server, virtualisation.</p></div>
+        <div class="carte-passion"><i class="fas fa-network-wired"></i><h4>Réseaux</h4><p>TCP/IP, VLAN, sécurité.</p></div>
+        <div class="carte-passion"><i class="fas fa-database"></i><h4>Bases de données</h4><p>SQL, NoSQL, optimisation.</p></div>
+        <div class="carte-passion"><i class="fas fa-code"></i><h4>Scripting & automation</h4><p>Python, Bash, Ansible.</p></div>
+      </div>
+      <ul class="list-soft">
+        <li><i class="fas fa-check-circle"></i> Formation en cours : BTS Systèmes Numériques</li>
+        <li><i class="fas fa-check-circle"></i> Projets : serveur maison, site personnel</li>
+        <li><i class="fas fa-check-circle"></i> Certifications : CCNA en vue</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- INTERACTION JS (boutons plats / épices, commun) -->
+  <div class="interaction">
+    <p><i class="fas fa-comment-dots"></i> <span id="texte-accueil">Un petit mot sur ma cuisine préférée ?</span></p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
+      <button class="btn" id="btn-cuisine"><i class="fas fa-egg"></i> Plat du jour</button>
+      <button class="btn" id="btn-epice"><i class="fas fa-pepper"></i> Épice favorite</button>
+      <div id="message-reponse"><i class="fas fa-hand-peace" style="margin-right:8px;"></i> Clique sur un bouton !</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span><i class="fas fa-utensil-spoon"></i> « Me Connaître »</span>
+    <span><i class="fas fa-envelope"></i> alexandre.delacroix@email.fr</span>
+    <span><i class="fas fa-instagram"></i> @alex_cuisine_sport</span>
+    <span><i class="fas fa-copyright"></i> 2026 – fait avec <i class="fas fa-heart" style="color:#c77d4a;"></i></span>
+  </footer>
+
+</div>
+
+<script>
+  (function() {
+    // ---------- SLIDER AUTOMATIQUE (5s) ----------
+    const slider = document.getElementById('slider');
+    const slides = slider.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('sliderDots');
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+    let intervalId = null;
+    const DELAY = 5000;
+
+    function createDots() {
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('data-index', i);
+        dot.addEventListener('click', function() {
+          goToSlide(parseInt(this.getAttribute('data-index')));
+          resetInterval();
+        });
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = totalSlides - 1;
+      if (index >= totalSlides) index = 0;
+      currentIndex = index;
+      slider.style.transform = `translateX(${-currentIndex * 100}%)`;
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+    function resetInterval() {
+      if (intervalId) clearInterval(intervalId);
+      intervalId = setInterval(nextSlide, DELAY);
+    }
+    function initSlider() { createDots(); goToSlide(0); resetInterval(); }
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden) { if (intervalId) clearInterval(intervalId); }
+      else { if (!intervalId) resetInterval(); }
+    });
+
+    // ---------- NAVIGATION PAGES (boutons qui ouvrent une page) ----------
+    const navButtons = document.querySelectorAll('.btn-page');
+    const pages = {
+      cuisine: document.getElementById('page-cuisine'),
+      sport: document.getElementById('page-sport'),
+      etudes: document.getElementById('page-etudes')
+    };
+
+    function showPage(pageId) {
+      // Cacher toutes les pages
+      Object.keys(pages).forEach(key => pages[key].classList.add('hidden'));
+      // Afficher la page demandée
+      if (pages[pageId]) pages[pageId].classList.remove('hidden');
+      // Mettre à jour les boutons (classe active)
+      navButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+    }
+
+    // Ajouter l'événement click sur chaque bouton de navigation
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', function() {
+        const page = this.dataset.page;
+        if (page) showPage(page);
+      });
+    });
+
+    // Par défaut : page cuisine active
+    showPage('cuisine');
+
+    // ---------- INTERACTIONS (boutons plats / épices) ----------
+    const btnCuisine = document.getElementById('btn-cuisine');
+    const btnEpice = document.getElementById('btn-epice');
+    const messageReponse = document.getElementById('message-reponse');
+    const texteAccueil = document.getElementById('texte-accueil');
+
+    const reponses = {
+      plat: [
+        'Risotto aux champignons et parmesan, un vrai réconfort !',
+        'Tajine d’agneau aux abricots, douceur et épices.',
+        'Saumon grillé, purée de patate douce.',
+        'Tarte tatin revisitée à la cardamome.'
+      ],
+      epice: [
+        'Le cumin, chaud et terreux, sublime les légumes.',
+        'Le paprika fumé, une merveille pour les viandes.',
+        'La cannelle, pour toucher sucré-salé.',
+        'Le curcuma, pour sa couleur et ses bienfaits.'
+      ]
+    };
+
+    function afficherMessage(tableau, fallback) {
+      const index = Math.floor(Math.random() * tableau.length);
+      return tableau[index] || fallback;
+    }
+
+    btnCuisine.addEventListener('click', function() {
+      const msg = afficherMessage(reponses.plat, 'Pâtes fraîches maison !');
+      messageReponse.innerHTML = `<i class="fas fa-utensils" style="margin-right: 8px;"></i> ${msg}`;
+      texteAccueil.textContent = 'Un plat qui me ressemble :';
+    });
+
+    btnEpice.addEventListener('click', function() {
+      const msg = afficherMessage(reponses.epice, 'Le poivre, toujours !');
+      messageReponse.innerHTML = `<i class="fas fa-pepper-hot" style="margin-right: 8px;"></i> ${msg}`;
+      texteAccueil.textContent = 'Mon épice fétiche :';
+    });
+
+    // Message d'accueil aléatoire
+    window.addEventListener('load', function() {
+      const msgs = [
+        'Un petit mot sur ma cuisine préférée ?',
+        'Quel est mon plat signature ?',
+        'Épices, herbes, et bonne humeur…',
+        'La cuisine, une histoire de cœur.'
+      ];
+      texteAccueil.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+      messageReponse.innerHTML = `<i class="fas fa-hand-peace" style="margin-right: 8px;"></i> Clique sur un bouton !`;
+      initSlider();
+    });
+
+  })();
+</script>
+</body>
+</html>
